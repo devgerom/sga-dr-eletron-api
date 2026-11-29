@@ -1,21 +1,20 @@
-const express = require("express");
+const express = require('express');
 const router = express.Router();
-const autenticarToken = require("../middlewares/auth");
+const authMiddleware = require('../middlewares/authMiddleware');
 const {
   criarCliente,
   listarClientes,
   obterClientePorId,
   atualizarCliente,
   excluirCliente
-} = require("../controllers/clienteController");
+} = require('../controllers/clienteController');
 
-// Todas as rotas de clientes exigem token válido
-router.use(autenticarToken);
+router.use(authMiddleware);
 
-router.post("/", criarCliente);
-router.get("/", listarClientes);
-router.get("/:id", obterClientePorId);
-router.put("/:id", atualizarCliente);
-router.delete("/:id", excluirCliente);
+router.post('/', criarCliente);
+router.get('/', listarClientes);
+router.get('/:id', obterClientePorId);
+router.put('/:id', atualizarCliente);
+router.delete('/:id', excluirCliente);
 
 module.exports = router;
