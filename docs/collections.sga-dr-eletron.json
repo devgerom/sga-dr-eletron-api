@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "SGA - Dr. Eletron",
-    "description": "Coleção consolidada de testes da API do projeto integrador (Auth + CRUD de Categoria + CRUD de Ordem de Serviço).",
+    "description": "Coleção consolidada de testes da API do projeto integrador (Auth + CRUD de Categoria + CRUD de Cliente + CRUD de Ordem de Serviço).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -155,7 +155,88 @@
       }
     },
     {
-      "name": "10. OS - Criar",
+      "name": "10. Cliente - Criar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/clientes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"PF\",\n  \"nome\": \"João Silva\",\n  \"documento\": \"12345678901\",\n  \"telefone\": \"63999990000\",\n  \"endereco\": \"Palmas - TO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Cliente - Listar Todos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/clientes"
+      }
+    },
+    {
+      "name": "12. Cliente - Buscar por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/clientes/1"
+      }
+    },
+    {
+      "name": "13. Cliente - Atualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/clientes/1",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tipo\": \"PF\",\n  \"nome\": \"João Silva Atualizado\",\n  \"documento\": \"12345678901\",\n  \"telefone\": \"63988887777\",\n  \"endereco\": \"Av. JK, Palmas - TO\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14. Cliente - Excluir",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/clientes/1"
+      }
+    },
+    {
+      "name": "15. OS - Criar",
       "request": {
         "method": "POST",
         "header": [
@@ -176,7 +257,7 @@
       }
     },
     {
-      "name": "11. OS - Listar",
+      "name": "16. OS - Listar",
       "request": {
         "method": "GET",
         "header": [
@@ -189,7 +270,7 @@
       }
     },
     {
-      "name": "12. OS - Consultar por ID",
+      "name": "17. OS - Consultar por ID",
       "request": {
         "method": "GET",
         "header": [
@@ -202,7 +283,7 @@
       }
     },
     {
-      "name": "13. OS - Atualizar",
+      "name": "18. OS - Atualizar",
       "request": {
         "method": "PUT",
         "header": [
@@ -223,7 +304,7 @@
       }
     },
     {
-      "name": "14. OS - Excluir",
+      "name": "19. OS - Excluir",
       "request": {
         "method": "DELETE",
         "header": [
@@ -237,3 +318,14 @@
     }
   ]
 }
+```[cite: 2, 15]
+
+### Próximo passo: guardar, fazer `push` e abrir o Pull Request
+
+1. Cola este conteúdo no ficheiro `docs/collections.sga-dr-eletron.json` e guarda o ficheiro[cite: 13].
+2. No PowerShell (já na branch `feat/crud-clientes`), verifica o que foi alterado e envia tudo para o GitHub:
+   ```powershell
+   git status
+   git add .
+   git commit -m "feat: adiciona CRUD de clientes protegido por token, README e collection"
+   git push -u origin feat/crud-clientes
