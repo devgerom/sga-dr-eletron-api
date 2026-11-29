@@ -22,12 +22,12 @@ model Usuario {
 
 model Cliente {
   id        Int      @id @default(autoincrement())
-  tipo      String
+  tipo      String   // "PF" ou "PJ"
   nome      String
   documento  String   @unique
-  telefone   String
-  endereco   String?
-  criadoEm   DateTime @default(now())
+  telefone  String
+  endereco  String?
+  criadoEm  DateTime @default(now())
 
   ordensServico OrdemServico[]
 }

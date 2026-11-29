@@ -1,12 +1,12 @@
 {
   "info": {
-    "name": "SGA - Dr Eletron | Auth + CRUD OS",
-    "description": "Coleção de testes da API do projeto integrador (Auth + CRUD de Ordem de Serviço). Usuário de teste sugerido: teste@teste.com / 1234.",
+    "name": "SGA - Dr. Eletron",
+    "description": "Coleção consolidada de testes da API do projeto integrador (Auth + CRUD de Categoria + CRUD de Ordem de Serviço).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "1. Auth - Cadastro",
+      "name": "1. Auth - Cadastro de Usuário",
       "request": {
         "method": "POST",
         "header": [
@@ -15,11 +15,11 @@
             "value": "application/json"
           }
         ],
+        "url": "http://localhost:3000/auth/register",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"nome\": \"Usuario Teste\",\n  \"email\": \"teste@teste.com\",\n  \"senha\": \"1234\"\n}"
-        },
-        "url": "http://localhost:3000/auth/register"
+        }
       }
     },
     {
@@ -32,15 +32,15 @@
             "value": "application/json"
           }
         ],
+        "url": "http://localhost:3000/auth/login",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"teste@teste.com\",\n  \"senha\": \"1234\"\n}"
-        },
-        "url": "http://localhost:3000/auth/login"
+        }
       }
     },
     {
-      "name": "3. Auth - Solicitar recuperação de senha",
+      "name": "3. Auth - Esqueci a Senha",
       "request": {
         "method": "POST",
         "header": [
@@ -49,15 +49,15 @@
             "value": "application/json"
           }
         ],
+        "url": "http://localhost:3000/auth/forgot-password",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"email\": \"teste@teste.com\"\n}"
-        },
-        "url": "http://localhost:3000/auth/forgot-password"
+        }
       }
     },
     {
-      "name": "4. Auth - Redefinir senha",
+      "name": "4. Auth - Redefinir Senha",
       "request": {
         "method": "POST",
         "header": [
@@ -66,15 +66,15 @@
             "value": "application/json"
           }
         ],
+        "url": "http://localhost:3000/auth/reset-password",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"token\": \"COLE_O_TOKEN_AQUI\",\n  \"novaSenha\": \"654321\"\n}"
-        },
-        "url": "http://localhost:3000/auth/reset-password"
+        }
       }
     },
     {
-      "name": "5. OS - Criar",
+      "name": "5. Categoria - Criar",
       "request": {
         "method": "POST",
         "header": [
@@ -87,15 +87,15 @@
             "value": "Bearer SEU_TOKEN_AQUI"
           }
         ],
+        "url": "http://localhost:3000/categorias",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"numero\": 1003,\n  \"clienteId\": 1,\n  \"descricaoProblema\": \"Equipamento não liga\",\n  \"equipamento\": \"Notebook\"\n}"
-        },
-        "url": "http://localhost:3000/ordens-servico"
+          "raw": "{\n  \"nome\": \"Veículo\"\n}"
+        }
       }
     },
     {
-      "name": "6. OS - Listar",
+      "name": "6. Categoria - Listar Todas",
       "request": {
         "method": "GET",
         "header": [
@@ -104,11 +104,11 @@
             "value": "Bearer SEU_TOKEN_AQUI"
           }
         ],
-        "url": "http://localhost:3000/ordens-servico"
+        "url": "http://localhost:3000/categorias"
       }
     },
     {
-      "name": "7. OS - Consultar por ID",
+      "name": "7. Categoria - Buscar por ID",
       "request": {
         "method": "GET",
         "header": [
@@ -117,11 +117,11 @@
             "value": "Bearer SEU_TOKEN_AQUI"
           }
         ],
-        "url": "http://localhost:3000/ordens-servico/ID_DA_OS"
+        "url": "http://localhost:3000/categorias/1"
       }
     },
     {
-      "name": "8. OS - Atualizar",
+      "name": "8. Categoria - Atualizar",
       "request": {
         "method": "PUT",
         "header": [
@@ -134,15 +134,96 @@
             "value": "Bearer SEU_TOKEN_AQUI"
           }
         ],
+        "url": "http://localhost:3000/categorias/1",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"numero\": 1003,\n  \"clienteId\": 1,\n  \"descricaoProblema\": \"Equipamento liga, mas não apresenta imagem\",\n  \"equipamento\": \"Notebook Dell\"\n}"
-        },
+          "raw": "{\n  \"nome\": \"Veículos e Peças\"\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Categoria - Excluir",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/categorias/1"
+      }
+    },
+    {
+      "name": "10. OS - Criar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/ordens-servico",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": 1003,\n  \"clienteId\": 1,\n  \"descricaoProblema\": \"Equipamento não liga\",\n  \"equipamento\": \"Notebook\"\n}"
+        }
+      }
+    },
+    {
+      "name": "11. OS - Listar",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/ordens-servico"
+      }
+    },
+    {
+      "name": "12. OS - Consultar por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
         "url": "http://localhost:3000/ordens-servico/ID_DA_OS"
       }
     },
     {
-      "name": "9. OS - Excluir",
+      "name": "13. OS - Atualizar",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer SEU_TOKEN_AQUI"
+          }
+        ],
+        "url": "http://localhost:3000/ordens-servico/ID_DA_OS",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numero\": 1003,\n  \"clienteId\": 1,\n  \"descricaoProblema\": \"Equipamento liga, mas não apresenta imagem\",\n  \"equipamento\": \"Notebook Dell\"\n}"
+        }
+      }
+    },
+    {
+      "name": "14. OS - Excluir",
       "request": {
         "method": "DELETE",
         "header": [
