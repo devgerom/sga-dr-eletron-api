@@ -34,7 +34,6 @@ function validarPayloadCliente({ tipo, nome, documento, telefone }, parcial = fa
   return erros;
 }
 
-// POST /clientes
 async function criarCliente(req, res) {
   try {
     const { tipo, nome, documento, telefone, endereco } = req.body;
@@ -68,7 +67,7 @@ async function criarCliente(req, res) {
   }
 }
 
-// GET /clientes
+
 async function listarClientes(req, res) {
   try {
     const { busca, tipo } = req.query;
@@ -99,7 +98,7 @@ async function listarClientes(req, res) {
   }
 }
 
-// GET /clientes/:id
+
 async function obterClientePorId(req, res) {
   try {
     const id = Number(req.params.id);
@@ -125,7 +124,7 @@ async function obterClientePorId(req, res) {
   }
 }
 
-// PUT /clientes/:id
+
 async function atualizarCliente(req, res) {
   try {
     const id = Number(req.params.id);
@@ -170,7 +169,7 @@ async function atualizarCliente(req, res) {
   }
 }
 
-// DELETE /clientes/:id
+
 async function excluirCliente(req, res) {
   try {
     const id = Number(req.params.id);
