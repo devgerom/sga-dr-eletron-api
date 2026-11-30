@@ -15,16 +15,16 @@ model Usuario {
   nome                String
   email               String    @unique
   senha               String
-  resetToken           String?
-  resetTokenExpiresAt  DateTime?
-  criadoEm             DateTime  @default(now())
+  resetToken          String?
+  resetTokenExpiresAt DateTime?
+  criadoEm            DateTime  @default(now())
 }
 
 model Cliente {
   id        Int      @id @default(autoincrement())
-  tipo      String   // "PF" ou "PJ"
+  tipo      String // "PF" ou "PJ"
   nome      String
-  documento  String   @unique
+  documento String   @unique
   telefone  String
   endereco  String?
   criadoEm  DateTime @default(now())
@@ -33,15 +33,15 @@ model Cliente {
 }
 
 model Categoria {
-  id    Int    @id @default(autoincrement())
-  nome  String @unique
+  id   Int    @id @default(autoincrement())
+  nome String @unique
 }
 
 model OrdemServico {
   id                Int      @id @default(autoincrement())
   numero            Int      @unique
   clienteId         Int      @map("cliente_id")
-  descricaoProblema  String   @map("descricao_problema")
+  descricaoProblema String   @map("descricao_problema")
   equipamento       String
   dataAbertura      DateTime @default(now()) @map("data_abertura")
 
