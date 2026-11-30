@@ -76,8 +76,3 @@ A documentação completa das rotas e os exemplos de requisição estão no arqu
 6. **Teste do CRUD de Categoria (Gerónimo):** Com o token configurado, execute `POST /categorias` com o body `{"nome": "Veículo"}`. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de categorias.
 7. **Teste do CRUD de Ordem de Serviço (Fernando):** Com o token configurado e um cliente previamente cadastrado, execute `POST /ordens-servico` com os dados da ordem de serviço. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de Ordem de Serviço.
 8. **Teste do CRUD de Cliente (Eliseu):** Com o token configurado, execute `POST /clientes` com o body `{"tipo": "PF", "nome": "João Silva", "documento": "12345678901", "telefone": "63999990000", "endereco": "Palmas - TO"}`. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de clientes.
-
-**Nota:** Para testar as rotas protegidas de Categoria, Cliente e Ordem de Serviço, copie o token gerado no Login e substitua `SEU_TOKEN_AQUI` no Header `Authorization: Bearer` de cada requisição.
-```[cite: 13]
-
-Assim que gravares o `README.md`, envia aqui o ficheiro `docs/collections.sga-dr-eletron.json` para prepararmos a parte do Postman/Insomnia!

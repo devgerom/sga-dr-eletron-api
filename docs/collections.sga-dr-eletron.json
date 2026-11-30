@@ -318,14 +318,4 @@
     }
   ]
 }
-```[cite: 2, 15]
 
-### Próximo passo: guardar, fazer `push` e abrir o Pull Request
-
-1. Cola este conteúdo no ficheiro `docs/collections.sga-dr-eletron.json` e guarda o ficheiro[cite: 13].
-2. No PowerShell (já na branch `feat/crud-clientes`), verifica o que foi alterado e envia tudo para o GitHub:
-   ```powershell
-   git status
-   git add .
-   git commit -m "feat: adiciona CRUD de clientes protegido por token, README e collection"
-   git push -u origin feat/crud-clientes
