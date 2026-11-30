@@ -41,7 +41,6 @@ API REST para o sistema de gestão da assistência técnica Dr. Eletron Refriger
 
 ## 🛣 Rotas da API
 
-
 A documentação completa das rotas e os exemplos de requisição estão no arquivo JSON localizado em: `docs/collections.sga-dr-eletron.json`.
 
 | **Método** | **Rota** | **Descrição** | **Requer Token?** |
@@ -56,6 +55,11 @@ A documentação completa das rotas e os exemplos de requisição estão no arqu
 | GET | /categorias/:id | Busca categoria por ID | Sim |
 | PUT | /categorias/:id | Atualiza categoria por ID | Sim |
 | DELETE | /categorias/:id | Exclui categoria por ID | Sim |
+| POST | /clientes | Cria um novo cliente (`PF` ou `PJ`) | Sim |
+| GET | /clientes | Lista todos os clientes | Sim |
+| GET | /clientes/:id | Busca cliente por ID | Sim |
+| PUT | /clientes/:id | Atualiza cliente por ID | Sim |
+| DELETE | /clientes/:id | Exclui cliente por ID | Sim |
 | POST | /ordens-servico | Cria uma Ordem de Serviço | Sim |
 | GET | /ordens-servico | Lista todas as Ordens de Serviço | Sim |
 | GET | /ordens-servico/:id | Busca Ordem de Serviço por ID | Sim |
@@ -64,7 +68,6 @@ A documentação completa das rotas e os exemplos de requisição estão no arqu
 
 ## 🧪 Roteiro de Testes para o Tutor
 
-
 1. Importe o arquivo `docs/collections.sga-dr-eletron.json` no Insomnia ou Postman.
 2. Execute a rota `POST /auth/register` para criar um usuário (ex.: `teste@teste.com` / `1234`).
 3. Execute a rota `POST /auth/login` e copie o token retornado.
@@ -72,5 +75,4 @@ A documentação completa das rotas e os exemplos de requisição estão no arqu
 5. Para testar a recuperação de senha, execute `POST /auth/forgot-password` com o e-mail cadastrado e verifique o terminal onde a API está rodando para encontrar o token de recuperação.
 6. **Teste do CRUD de Categoria (Gerónimo):** Com o token configurado, execute `POST /categorias` com o body `{"nome": "Veículo"}`. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de categorias.
 7. **Teste do CRUD de Ordem de Serviço (Fernando):** Com o token configurado e um cliente previamente cadastrado, execute `POST /ordens-servico` com os dados da ordem de serviço. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de Ordem de Serviço.
-
-**Nota:** Para testar as rotas protegidas de Categoria e Ordem de Serviço, copie o token gerado no Login e substitua `SEU_TOKEN_AQUI` no Header `Authorization: Bearer` de cada requisição.
+8. **Teste do CRUD de Cliente (Eliseu):** Com o token configurado, execute `POST /clientes` com o body `{"tipo": "PF", "nome": "João Silva", "documento": "12345678901", "telefone": "63999990000", "endereco": "Palmas - TO"}`. Em seguida, teste o GET, GET `/id`, PUT e DELETE nas rotas de clientes.
